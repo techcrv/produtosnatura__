@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natura - Produtos à pronta entrega</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e26f03;
+            --background-color: #f7f5f2;
+            --card-background: #fff;
+            --text-color: #333;
+            --price-color: #2a7337;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .header {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .category-section h2 {
+            font-size: 2em;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background-color: var(--card-background);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-info h3 {
+            font-size: 1.1em;
+            color: var(--text-color);
+            margin: 10px 0;
+            font-weight: 600;
+        }
+
+        .product-info .price {
+            font-size: 1.3em;
+            color: var(--price-color);
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        .product-availability {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #555;
+            text-align: left;
+            padding-left: 15px;
+        }
+
+        .product-availability ul {
+            list-style-type: disc;
+            margin: 5px 0 0;
+            padding-left: 20px;
+        }
+        
+        .footer {
+            background-color: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+
+        .footer p {
+            margin: 0 0 10px;
+        }
+
+        .footer-whatsapp {
+            display: inline-block;
+            background-color: #25d366;
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .footer-whatsapp:hover {
+            background-color: #128c7e;
+        }
+        /* --- OTIMIZAÇÃO PARA CELULAR --- */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 1.5em; /* Diminui o tamanho do título */
+    }
+
+    .container {
+        margin: 20px auto;
+        padding: 0 10px;
+    }
+    
+    .category-section h2 {
+        font-size: 1.5em; /* Diminui o tamanho do título da categoria */
+        text-align: center; /* Centraliza o título da categoria */
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr; /* Exibe 1 produto por linha */
+    }
+
+    .product-card {
+        margin-bottom: 20px;
+    }
+
+    .footer {
+        padding: 20px 10px;
+    }
+    /* --- OTIMIZAÇÃO PARA CELULAR --- */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 1.5em; /* Diminui o tamanho do título */
+    }
+
+    .container {
+        margin: 20px auto;
+        padding: 0 10px;
+    }
+    
+    .category-section h2 {
+        font-size: 1.5em; /* Diminui o tamanho do título da categoria */
+        text-align: center; /* Centraliza o título da categoria */
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr; /* Exibe 1 produto por linha */
+    }
+
+    .product-card {
+        margin-bottom: 20px;
+    }
+
+    .footer {
+        padding: 20px 10px;
+    }
+}
+}
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>NATURA</h1>
+        <p>Produtos à Pronta Entrega!</p>
+    </div>
+
+    <div class="container" id="main-content">
+        </div>
+
+    <footer class="footer">
+        <p>Para fazer seu pedido e tirar dúvidas, fale com a gente!</p>
+        <a href="https://wa.me/5561996946685" class="footer-whatsapp" target="_blank">
+            Chamar no WhatsApp Débora Lorraine
+        </a> <br>
+        <a href="https://wa.me/55998064006" class="footer-whatsapp" target="_blank ">
+            Chamar no WhatsApp Neusa Pereira
+        </a>
+    </footer>
+
+    <script>
+        const categorias = [
+            {
+                titulo: "Todo Dia",
+                produtos: [
+                    {
+                        nome: "Refil Hidratante Corporal Todo Dia",
+                        imagem: "images/refil-nozpeca.jpg",
+                        preco: "R$ 56,90",
+                        disponivel: ["Chá de Camomila (1 un.)", "Noz Pecã Cacau (2 un.)"]
+                    },
+                    {
+                        nome: "Sabonete em Barra Todo Dia Frutas Vermelhas",
+                        imagem: "images/sabonete-frutas.jpg",
+                        preco: "R$ 33,90",
+                        disponivel: ["Tâmara e Canela", "Maçã Caramelada e Baunilha", "Avelã e Cassis", "Romã e Flor de Amora"]
+                    },
+                     {   nome: "Desodorante Antitranspirante roll-on",
+                        imagem: "images/roll-on.jpg",
+                        preco: "R$ 29,90",
+                        disponivel: ["Erva Doce (1 un.)"]
+                    }
+                ]
+            },
+            {
+                titulo: "EKOS",
+                produtos: [
+                    {
+                        nome: "Sabonete em Barra Ekos Cont. 4 unidades 100g",
+                        imagem: "images/maracuja-ekos.jpg",
+                        preco: "R$ 44,90",
+                        disponivel: ["Maracujá (1 un.)"]
+                    },
+                    {
+                        nome: "Sabonete em Barra Ekos Cont. 4 unidades 100g",
+                        imagem: "images/sabonete-4un.jpg",
+                        preco: "R$ 44,90",
+                        disponivel: ["UCUUBA MARACUJÁ ANDIROBA CASTANHA (1 un.)"]
+                    },
+                    {
+                        nome: "Refil Hidratante Ekos",
+                        imagem: "images/cacau-ekos.jpg",
+                        preco: "R$ 56,90",
+                        disponivel: ["Cacau (1 un.)"]
+                    },
+                ]
+            },
+             {
+                titulo: "PERFUMARIA",
+                produtos: [
+                    {
+                        nome: "Perfume Feminino Humor",
+                        imagem: "images/colonia-humor.jpg",
+                        preco: "R$ 154,90",
+                        disponivel: ["Meu Primeiro Humor (2 un.)"]
+                    },
+                    {
+                        nome: "Perfume Masculino Essencial",
+                        imagem: "images/essencial-atrai.jpg",
+                        preco: "R$ 169,90",
+                        disponivel: ["Essencial ATRAI (1 un.)"]
+                    },
+                    {
+                        nome: "Desodorante roll-on Luna",
+                        imagem: "images/roll-on luna.jpg",
+                        preco: "R$ 29,90",
+                        disponivel: ["Luna (1 un.)"]
+                    },
+                ]
+            },
+            {
+                titulo: "Kits e Presentes",
+                produtos: [
+                    {
+                        nome: "Kit Ekos Maracujá",
+                        imagem: "images/EKOS MARAUJA.jpg",
+                        preco: "R$ 49,90",
+                        disponivel: ["Sabonete Massageador + Néctar para as mãos (1 un.)"]
+                    },
+                    {
+                        nome: "Kit masculino Kaiak",
+                        imagem: "images/kit-kaiak.jpg",
+                        preco: "R$ 69,90",
+                        disponivel: ["Kaiak Pulso  Kaiak Pulso Deo Corporal 100ml + Sabonete 90grs (1 un.)"]
+                    },
+                    {
+                        nome: "Kit masculino Biografia",
+                        imagem: "images/kit-biografia.jpg",
+                        preco: "R$ 69,90",
+                        disponivel: ["Biografia Deo corporal 100ml + Refil Deo corporal (1 un.)"]
+                    },
+                     {
+                        nome: "Kit Shampoo Condicionador Creme de Pentear TODO DIA",
+                        imagem: "images/kit-cereja.jpg",
+                        preco: "R$ 109,90",
+                        disponivel: ["Flor de Cereja e Abacate (1 un.)" ] 
+                    },
+                     {
+                        nome: "Kit Shampoo Condicionador TODO DIA",
+                        imagem: "images/kit-maça verde.jpg",
+                        preco: "R$ 99,90",
+                        disponivel: ["Maçã Verde (1 un.)" ] 
+                    },
+                    {
+                        nome: "Sabonetes Sortidos Corações 4 Barras",
+                        imagem: "images/sabonete-coracao.jpg",
+                        preco: "R$ 54,90",
+                        disponivel: ["Sabonetes sortidos (1 un.)" ] 
+                    },
+                ]
+            },
+            
+            
+        ];
+
+        const mainContent = document.getElementById('main-content');
+
+        categorias.forEach(categoria => {
+            // Cria o título da categoria
+            const categorySection = document.createElement('div');
+            categorySection.classList.add('category-section');
+            categorySection.innerHTML = `<h2>${categoria.titulo}</h2>`;
+
+            // Cria o grid de produtos para a categoria
+            const productGrid = document.createElement('div');
+            productGrid.classList.add('product-grid');
+
+            // Itera sobre os produtos da categoria e os adiciona ao grid
+            categoria.produtos.forEach(produto => {
+                const productCard = document.createElement('div');
+                productCard.classList.add('product-card');
+
+                let disponibilidadeHTML = '';
+                if (produto.disponivel && produto.disponivel.length > 0) {
+                    const listaItens = produto.disponivel.map(item => `<li>${item}</li>`).join('');
+                    disponibilidadeHTML = `
+                        <div class="product-availability">
+                            <strong>Fragrâncias:</strong>
+                            <ul>
+                                ${listaItens}
+                            </ul>
+                        </div>
+                    `;
+                }
+
+                productCard.innerHTML = `
+                    <img src="${produto.imagem}" alt="${produto.nome}">
+                    <div class="product-info">
+                        <h3>${produto.nome}</h3>
+                        <span class="price">${produto.preco}</span>
+                        ${disponibilidadeHTML}
+                    </div>
+                `;
+
+                productGrid.appendChild(productCard);
+            });
+
+            // Adiciona a seção de categoria e o grid de produtos ao container principal
+            mainContent.appendChild(categorySection);
+            mainContent.appendChild(productGrid);
+        });
+    </script>
+</body>
+</html>
